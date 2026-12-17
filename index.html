@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電動脫水機 STEAM 探究與實作教案 | 國小科技資訊教育</title>
+  <meta name="description" content="國小六年級科技資訊教育《電動脫水機》跨領域公開教案網站：涵蓋雙向細目表、四節 STEAM 教學流程、變因控制互動演示、電動脫水機線上模擬器與 A4 學習單一鍵列印。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 10px 28px -8px rgba(2, 132, 199, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111c30;
+      --surface-subtle: #18263f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #253652;
+      --primary-light: #0c2d48;
+      --teal-light: #0f2f2e;
+      --amber-light: #3b2609;
+      --purple-light: #261847;
+      --rose-light: #3d1221;
+      --green-light: #0f2f1e;
+      --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #0d9488 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: #0369a1;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #e0f2fe;
+    }
+
+    .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); }
+    .badge-purple { background: var(--purple-light); color: var(--purple); }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-rose { background: var(--rose-light); color: var(--rose); }
+
+    [data-theme="dark"] .badge-blue { color: #7dd3fc; }
+    [data-theme="dark"] .badge-teal { color: #5eead4; }
+    [data-theme="dark"] .badge-amber { color: #fcd34d; }
+    [data-theme="dark"] .badge-purple { color: #c4b5fd; }
+    [data-theme="dark"] .badge-green { color: #86efac; }
+    [data-theme="dark"] .badge-rose { color: #fda4af; }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 900;
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      max-width: 780px;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+    .btn-primary:hover { background: #7dd3fc; transform: translateY(-1px); }
+
+    .btn-solid {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-solid:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Cards & Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .stat-value { font-size: 1.35rem; font-weight: 900; margin-top: 0.2rem; color: var(--primary); }
+    .stat-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title .accent-bar {
+      width: 6px;
+      height: 1.25rem;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--primary), var(--teal));
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .steam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .steam-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .steam-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      color: #fff;
+      margin-right: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    /* Architecture Diagram (Matches Page 5) */
+    .arch-banner {
+      background: linear-gradient(90deg, #1e293b, #334155);
+      color: #ffffff;
+      text-align: center;
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      max-width: 560px;
+      margin: 0 auto 0.5rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .arch-meta {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .arch-col {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-col-head {
+      padding: 0.85rem 1rem;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .arch-col-head h4 { font-size: 0.98rem; font-weight: 800; }
+    .arch-col-head span { font-size: 0.78rem; opacity: 0.92; }
+
+    .head-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .head-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .head-teal { background: linear-gradient(135deg, #10b981, #0d9488); }
+    .head-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+
+    .arch-steps {
+      list-style: none;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .arch-steps li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.88rem;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-right: 0.25rem;
+    }
+    [data-theme="dark"] .code-tag { color: #7dd3fc; }
+
+    /* Sub-tabs for lessons */
+    .pill-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .lesson-meta-grid h5 {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lesson-meta-grid ul, .clean-list {
+      padding-left: 1.2rem;
+    }
+
+    .clean-list li { margin-bottom: 0.45rem; }
+
+    /* Interactive Demo Widget (Activity 3 Bar Chart & Dehydration Rate) */
+    .demo-box {
+      background: var(--surface-subtle);
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .chart-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chart-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .chart-card.correct { border-color: var(--green); background: var(--green-light); }
+    .chart-card.wrong { border-color: var(--rose); background: var(--rose-light); }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.9rem;
+      height: 130px;
+      padding: 0.75rem 0.5rem 0.25rem;
+      border-bottom: 2px solid var(--border);
+      margin: 0.65rem 0;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 56px;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 0.25rem;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: height 0.3s;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 0.35rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+      align-items: end;
+      margin-top: 0.8rem;
+    }
+
+    .calc-input label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .calc-input input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    .calc-result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+
+    /* Simulator Embed */
+    .sim-frame-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-toolbar {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .sim-iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    /* Worksheets (A4 Paper Style matching PDF Page 14 & 15) */
+    .ws-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .a4-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 820px;
+      margin: 0 auto 2rem;
+      padding: 2.1rem 2.3rem;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .a4-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .a4-tag-blue {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .a4-tag-teal {
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .a4-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .a4-student-bar {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .a4-divider-blue { border: 0; border-top: 2px solid #0284c7; margin-bottom: 1.1rem; }
+    .a4-divider-teal { border: 0; border-top: 2px solid #0d9488; margin-bottom: 1.1rem; }
+
+    .a4-sec-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding-left: 0.6rem;
+      margin: 1rem 0 0.6rem;
+    }
+    .a4-sec-blue { border-left: 4px solid #0284c7; color: #0369a1; }
+    .a4-sec-teal { border-left: 4px solid #0d9488; color: #0f766e; }
+
+    .a4-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .a4-check-list {
+      list-style: none;
+      margin: 0.45rem 0 0.75rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .a4-check-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .a4-input-inline {
+      border: none;
+      border-bottom: 1px solid #64748b;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #0f172a;
+      padding: 0.1rem 0.3rem;
+      outline: none;
+    }
+
+    .a4-textarea {
+      width: 100%;
+      min-height: 58px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 0.5rem;
+      margin-top: 0.4rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #0f172a;
+      resize: vertical;
+    }
+
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .a4-table th, .a4-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.65rem;
+      color: #0f172a;
+    }
+
+    .a4-table th { background: #f1f5f9; }
+    .a4-table-teal th { background: #f0fdfa; color: #0f766e; }
+
+    .sketch-wrap {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      background: #fafafa;
+      position: relative;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+
+    .sketch-hint {
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .sketch-canvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .star-rating {
+      display: inline-flex;
+      gap: 0.15rem;
+      font-size: 1.15rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .star-rating span { color: #cbd5e1; transition: color 0.12s; }
+    .star-rating span.lit { color: #f59e0b; }
+
+    .a4-summary-note {
+      margin-top: 0.9rem;
+      background: #f8fafc;
+      border-left: 4px solid #334155;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .a4-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.15rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* Print Styles (Clean A4 Worksheet Printing) */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .site-header, .site-footer, .no-print, .ws-controls, .sketch-tools { display: none !important; }
+      main { max-width: 100%; padding: 0; margin: 0; }
+      .tab-panel { display: none !important; }
+      #tab-worksheets { display: block !important; }
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .a4-sheet.print-hide { display: none !important; }
+      .a4-sheet.print-break { page-break-after: always; }
+      .a4-textarea { resize: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 1.5rem 1.25rem; }
+      .a4-sheet { padding: 1.25rem 1rem; }
+      .sim-iframe { height: 600px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview" onclick="switchTab('overview'); return false;">
+        <div class="brand-icon" aria-hidden="true">🌀</div>
+        <div>
+          <div class="brand-title">電動脫水機 STEAM 探究與實作教案</div>
+          <div class="brand-sub">國小六年級・自然科學 × 科技資訊跨領域公開教案</div>
+        </div>
+      </a>
+      <nav class="nav-tabs" aria-label="主要導覽">
+        <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">課程總覽</button>
+        <button class="nav-btn" data-tab="curriculum" onclick="switchTab('curriculum')">課綱與評量</button>
+        <button class="nav-btn" data-tab="lessons" onclick="switchTab('lessons')">四節教學步驟</button>
+        <button class="nav-btn" data-tab="simulator" onclick="switchTab('simulator')">互動模擬器</button>
+        <button class="nav-btn" data-tab="worksheets" onclick="switchTab('worksheets')">學習單列印</button>
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="切換深淺色主題" aria-label="切換深淺色主題">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-badges">
+          <span class="badge badge-glass">🎓 國小六年級適用</span>
+          <span class="badge badge-glass">⏱️ 4 節課｜160 分鐘</span>
+          <span class="badge badge-glass">🔬 自然 1 節 ＋ 科技 3 節</span>
+          <span class="badge badge-glass">📄 CC BY-NC-SA 4.0 公開授權</span>
+        </div>
+        <h1>國小科技資訊教育教案：電動脫水機</h1>
+        <p>
+          以「<strong>先動手做，再探究原理</strong>」為課程設計主軸，帶領學生從零件清點與實作組裝出發，
+          實際觀察離心力甩水現象，進一步運用「電動脫水機模擬器」探究單一變因控制與脫水率數據，
+          最後發揮創意設計專屬離心力機器並完成同儕互評與觀念統整。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator/" target="_blank" rel="noopener">
+            🚀 開啟互動脫水機模擬器 ↗
+          </a>
+          <button class="btn btn-outline-light" onclick="switchTab('worksheets')">🖨️ 預覽與列印 A4 學習單</button>
+          <a class="btn btn-outline-light" href="./assets/國小科技資訊教育教案-電動脫水機.pdf" target="_blank" rel="noopener">
+            📥 下載原始教案 PDF
+          </a>
+          <a class="btn btn-outline-light" href="https://github.com/Ho-yu-chiao/final-lesson-plan" target="_blank" rel="noopener">
+            💻 GitHub 公開資源庫
+          </a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">教學設計團隊</div>
+          <div class="stat-value" style="font-size:1.1rem;">周昱芊、陳新宜、何羽喬、許睿芯</div>
+          <div class="stat-desc">第三組・國小科技資訊教育教案</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">科目與教學節數</div>
+          <div class="stat-value">4 節（160 分鐘）</div>
+          <div class="stat-desc">自然科學領域 1 節 ＋ 科技領域 3 節</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">核心素養</div>
+          <div class="stat-value">A2・B3・C2</div>
+          <div class="stat-desc">系統思考解決問題・藝術美感・團隊合作</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">數位模擬與資源</div>
+          <div class="stat-value">1 模擬器 ＋ 2 學習單</div>
+          <div class="stat-desc">支援單一變因檢核與 A4 學習單列印</div>
+        </div>
+      </div>
+
+      <!-- Course Architecture Diagram -->
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>4. 課程設計架構圖</h2>
+        <div class="arch-banner">STEAM 電動脫水機探究與實作課程架構</div>
+        <div class="arch-meta">總節數：4 節 ／ 總時數：160 分鐘</div>
+        <div class="arch-grid">
+          <div class="arch-col">
+            <div class="arch-col-head head-blue">
+              <h4>活動一：組裝電動脫水機</h4>
+              <span>40 分鐘 ／ 實作組裝</span>
+            </div>
+            <ul class="arch-steps">
+              <li><span class="step-num badge-blue">1</span><div><strong>發放材料與零件清點</strong><br /><span style="color:var(--text-muted)">核對零件確認無缺漏</span></div></li>
+              <li><span class="step-num badge-blue">2</span><div><strong>觀看組裝影片與實作</strong><br /><span style="color:var(--text-muted)">依影片組裝與通電測試</span></div></li>
+              <li><span class="step-num badge-blue">3</span><div><strong>器材整理與預告</strong><br /><span style="color:var(--text-muted)">收納零件並預告下節</span></div></li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <div class="arch-col-head head-amber">
+              <h4>活動二：觀察現象與離心力</h4>
+              <span>40 分鐘 ／ 原理與生活</span>
+            </div>
+            <ul class="arch-steps">
+              <li><span class="step-num badge-amber">1</span><div><strong>觀察運作與第一份學習單</strong><br /><span style="color:var(--text-muted)">觀察現象與填寫學習單</span></div></li>
+              <li><span class="step-num badge-amber">2</span><div><strong>小組發表與討論</strong><br /><span style="color:var(--text-muted)">分享觀察與生活應用</span></div></li>
+              <li><span class="step-num badge-amber">3</span><div><strong>講解離心力與生活實例</strong><br /><span style="color:var(--text-muted)">說明離心力與舉例</span></div></li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <div class="arch-col-head head-teal">
+              <h4>活動三：脫水機模擬器探究</h4>
+              <span>40 分鐘 ／ 變因控制</span>
+            </div>
+            <ul class="arch-steps">
+              <li><span class="step-num badge-teal">1</span><div><strong>模擬器導覽與變因認識</strong><br /><span style="color:var(--text-muted)">認識可調變因與預測</span></div></li>
+              <li><span class="step-num badge-teal">2</span><div><strong>控制變因模擬實測</strong><br /><span style="color:var(--text-muted)">比較不同變因的結果</span></div></li>
+              <li><span class="step-num badge-teal">3</span><div><strong>模擬結果歸納</strong><br /><span style="color:var(--text-muted)">整理變因與結果規律</span></div></li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <div class="arch-col-head head-purple">
+              <h4>活動四：創意機器與觀念總結</h4>
+              <span>40 分鐘 ／ 創新與統整</span>
+            </div>
+            <ul class="arch-steps">
+              <li><span class="step-num badge-purple">1</span><div><strong>分組設計創意離心力機器</strong><br /><span style="color:var(--text-muted)">發想新機器與畫草圖</span></div></li>
+              <li><span class="step-num badge-purple">2</span><div><strong>小組創意分享</strong><br /><span style="color:var(--text-muted)">報告設計構想與原理</span></div></li>
+              <li><span class="step-num badge-purple">3</span><div><strong>教師觀念總結</strong><br /><span style="color:var(--text-muted)">統整四節課核心觀念</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEAM Design Dimensions -->
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>STEAM 教育設計面向</h2>
+        <div class="steam-grid">
+          <div class="steam-item">
+            <div style="font-weight:800; margin-bottom:0.45rem;"><span class="steam-letter" style="background:#0284c7;">S</span>Science（科學）</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">離心運動（圓周運動與離心力甩水原理）、電能轉換為動能。</p>
+          </div>
+          <div class="steam-item">
+            <div style="font-weight:800; margin-bottom:0.45rem;"><span class="steam-letter" style="background:#0d9488;">T</span>Technology（技術）</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">運用組裝說明影片輔助實作、操作脫水機模擬器讀取自動產出數據。</p>
+          </div>
+          <div class="steam-item">
+            <div style="font-weight:800; margin-bottom:0.45rem;"><span class="steam-letter" style="background:#d97706;">E</span>Engineering（工程）</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">材料清點、卡榫插接與端子固定、機體穩固與震動平衡概念。</p>
+          </div>
+          <div class="steam-item">
+            <div style="font-weight:800; margin-bottom:0.45rem;"><span class="steam-letter" style="background:#ec4899;">A</span>Art（藝術）</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">創意離心力機器外觀草圖與設計構想。</p>
+          </div>
+          <div class="steam-item">
+            <div style="font-weight:800; margin-bottom:0.45rem;"><span class="steam-letter" style="background:#7c3aed;">M</span>Mathematics（數學）</div>
+            <p style="font-size:0.88rem; color:var(--text-muted);">比較長條圖差異、判讀單一變因結果與脫水率比例概念（甩掉比例越高，脫水率越高）。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equipment & Prerequisites -->
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h2 class="section-title"><span class="accent-bar"></span>教學設備與材料清單</h2>
+          <ul class="clean-list" style="font-size:0.92rem;">
+            <li><strong>電動脫水機材料包</strong>：3M 膠 ×2、籃子 ×1、電機 ×1、電池盒 ×1、透明殼 ×1、透明蓋 ×1、拼圖板塊</li>
+            <li><strong>教學媒體與工具</strong>：自製組裝說明影片、單槍投影機、線上脫水機模擬器</li>
+            <li><strong>實驗耗材與量測</strong>：8×8 cm 濕紙巾（或微濕海綿）、電子秤、學習單</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h2 class="section-title"><span class="accent-bar"></span>先備知識與總綱核心素養</h2>
+          <p style="font-weight:700; font-size:0.9rem; margin-bottom:0.35rem;">先備知識：</p>
+          <ol class="clean-list" style="font-size:0.9rem; margin-bottom:0.85rem;">
+            <li>具備基本通路概念（電池盒接上電機形成通路即可運轉）。</li>
+            <li>具備使用電子秤測量重量與閱讀基礎統計圖表的能力。</li>
+          </ol>
+          <p style="font-weight:700; font-size:0.9rem; margin-bottom:0.4rem;">總綱之核心素養：</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <span class="badge badge-blue">A2 系統思考與解決問題</span>
+            <span class="badge badge-purple">B3 藝術涵養與美感素養</span>
+            <span class="badge badge-teal">C2 人際關係與團隊合作</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CURRICULUM & ASSESSMENT ==================== -->
+    <section id="tab-curriculum" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>1. 雙向細目表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:200px;">學習表現 ＼ 學習內容</th>
+                <th style="min-width:200px;"><span class="code-tag">自 INb-Ⅲ-4</span>力可藉由簡單機械傳遞 / 圓周運動與離心現象<br /><span class="code-tag">科議 N-Ⅲ-1</span>科技的基本特性</th>
+                <th style="min-width:200px;"><span class="code-tag">自 INb-Ⅲ-4</span>力可藉由簡單機械傳遞／圓周運動與離心現象<br /><span class="code-tag">科議 P-Ⅲ-1</span>基本的造形與設計</th>
+                <th style="min-width:210px;"><span class="code-tag">資議 D-Ⅲ-2</span>系統化資料管理方法<br /><span class="code-tag">自 INb-Ⅲ-4</span>圓周運動與離心現象</th>
+                <th style="min-width:190px;"><span class="code-tag">科議 P-Ⅲ-1</span>基本的造形與設計<br /><span class="code-tag">科議 N-Ⅲ-1</span>科技的基本特性</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="code-tag">科議 c-Ⅲ-1</span>依據設計構想進行實作<br />
+                  <span class="code-tag">科議 s-Ⅲ-2</span>使用常見的手工具與材料<br />
+                  <span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度
+                </td>
+                <td>確實清點材料包零件並檢查缺漏，依組裝說明影片與安全規範完成電動脫水機組裝，展現正向實作態度。</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="code-tag">科議 k-Ⅲ-1</span>說明常見科技產品的用途與運作方式<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力
+                </td>
+                <td></td>
+                <td>觀察脫水機運作並完成第一份學習單，能合作討論並說明離心力原理與生活中的應用實例。</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="code-tag">資議 t-Ⅲ-3</span>運用運算思維解決問題<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力
+                </td>
+                <td></td>
+                <td></td>
+                <td>能判斷單一變因與多變因長條圖差異，透過模擬器自動產出的數據比較脫水率（甩掉比例越高、脫水率越高），並思考震動過大的影響。</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="code-tag">科議 s-Ⅲ-1</span>製作圖稿以呈現設計構想<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力<br />
+                  <span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>分組設計創意離心力機器草圖（標示旋轉與離心力方向），透過發表與學生互評交流，統整核心觀念。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>2. 學習重點與學習目標</h2>
+        <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px;">領域／議題</th>
+                <th>學習內容</th>
+                <th>學習表現</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>科技教育</strong></td>
+                <td>
+                  <span class="code-tag">N-Ⅲ-1</span>科技的基本特性<br />
+                  <span class="code-tag">P-Ⅲ-1</span>基本的造形與設計<br />
+                  <span class="code-tag">P-Ⅲ-2</span>工具與材料的使用方法
+                </td>
+                <td>
+                  <span class="code-tag">科議 k-Ⅲ-1</span>說明常見科技產品的用途與運作方式<br />
+                  <span class="code-tag">科議 s-Ⅲ-1</span>製作圖稿以呈現設計構想<br />
+                  <span class="code-tag">科議 s-Ⅲ-2</span>使用常見的手工具與材料<br />
+                  <span class="code-tag">科議 c-Ⅲ-1</span>依據設計構想進行實作<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力<br />
+                  <span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度
+                </td>
+              </tr>
+              <tr>
+                <td><strong>自然科學</strong></td>
+                <td><span class="code-tag">INb-Ⅲ-4</span>力可藉由簡單機械傳遞／圓周運動與離心現象</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>資訊教育</strong></td>
+                <td><span class="code-tag">D-Ⅲ-2</span>系統化資料管理方法</td>
+                <td>
+                  <span class="code-tag">t-Ⅲ-1</span>運用常見的資訊系統<br />
+                  <span class="code-tag">t-Ⅲ-3</span>運用運算思維解決問題
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:0.6rem;">單元學習目標（共 6 項）</h3>
+        <ol class="clean-list" style="font-size:0.93rem;">
+          <li>學生能說明離心運動（圓周運動）與電能轉換成動能的原理，並解釋其在電動脫水機甩出水分中的應用。</li>
+          <li>學生能辨識籃子（內桶）、透明殼（外桶）、透明蓋、電機與電池盒等部件的功能與運作方式，說明脫水機如何安全完成脫水。</li>
+          <li>學生能確實清點材料包零件並檢查是否有缺漏，再依據組裝說明影片與安全規範，與組員合作完成電動脫水機組裝。</li>
+          <li>學生能調整濕紙巾擺放位置以維持重心平衡，並針對不同脫水時間進行多次實測，系統化記錄脫水前後的重量變化。</li>
+          <li>學生能運用組裝說明影片與數據紀錄工具輔助學習，將脫水實驗數據整理繪製為長條圖或折線圖等統計圖表。</li>
+          <li>學生能分析脫水時間與甩出水量之間的關聯，提出機體穩定或脫水效率的改良想法，並總結較佳的脫水條件。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span class="accent-bar"></span>3. 評量根據</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:64px; text-align:center;">項次</th>
+                <th style="min-width:230px;">以學習表現作為評量標準</th>
+                <th style="min-width:150px;">對應之學習內容類別</th>
+                <th>具體評量方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center; font-weight:800;">1</td>
+                <td>
+                  <span class="code-tag">科議 c-Ⅲ-1</span>依據設計構想進行實作<br />
+                  <span class="code-tag">科議 s-Ⅲ-2</span>使用常見的手工具與材料<br />
+                  <span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度
+                </td>
+                <td><span class="code-tag">科議 P-Ⅲ-2</span><br /><span class="code-tag">科議 N-Ⅲ-1</span></td>
+                <td><strong>零件清點表、教師觀察、作品檢查</strong>：能確實核對材料清單確認無缺漏；能依組裝說明影片安全插接板塊、固定電機與端子並成功運轉，展現正向實作態度。</td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-weight:800;">2</td>
+                <td>
+                  <span class="code-tag">科議 k-Ⅲ-1</span>說明常見科技產品的用途與運作方式<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力
+                </td>
+                <td><span class="code-tag">自 INb-Ⅲ-4</span><br /><span class="code-tag">科議 N-Ⅲ-1</span></td>
+                <td><strong>第一份學習單、口頭發表</strong>：能寫出並說出觀察到的現象、離心力甩水原理，以及生活中的離心力應用例子。</td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-weight:800;">3</td>
+                <td>
+                  <span class="code-tag">資議 t-Ⅲ-3</span>運用運算思維解決問題<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力
+                </td>
+                <td><span class="code-tag">資議 D-Ⅲ-2</span><br /><span class="code-tag">自 INb-Ⅲ-4</span></td>
+                <td><strong>引導式問答、模擬觀察</strong>：能判斷單一變因與多變因長條圖的正誤與原因，理解「操作變因一次只能一個」與「甩掉比例越高，脫水率越高」，並能回答震動幅度過大的可能影響。</td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-weight:800;">4</td>
+                <td>
+                  <span class="code-tag">科議 s-Ⅲ-1</span>製作圖稿以呈現設計構想<br />
+                  <span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力<br />
+                  <span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度
+                </td>
+                <td><span class="code-tag">科議 P-Ⅲ-1</span><br /><span class="code-tag">科議 N-Ⅲ-1</span></td>
+                <td><strong>第二份學習單（創意設計草圖＋互評表）、教師總結檢核</strong>：能合作畫出創意離心力機器草圖並標示旋轉與離心力方向，客觀完成學生互評，並於總結小筆記統整學習收穫。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LESSONS 1-4 & FEEDBACK ==================== -->
+    <section id="tab-lessons" class="tab-panel">
+      <div class="pill-bar" role="tablist" aria-label="篩選教學活動">
+        <button class="pill-btn active" onclick="filterLessons('all', this)">顯示全部四節</button>
+        <button class="pill-btn" onclick="filterLessons('l1', this)">活動一：組裝脫水機</button>
+        <button class="pill-btn" onclick="filterLessons('l2', this)">活動二：觀察與離心力</button>
+        <button class="pill-btn" onclick="filterLessons('l3', this)">活動三：模擬器探究</button>
+        <button class="pill-btn" onclick="filterLessons('l4', this)">活動四：創意設計與總結</button>
+        <button class="pill-btn" onclick="filterLessons('feedback', this)">教學回饋與注意事項</button>
+      </div>
+
+      <!-- Lesson 1 -->
+      <article class="lesson-card" data-lesson="l1">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.25rem; font-weight:900;">活動一／組裝電動脫水機</h2>
+          <span class="badge badge-blue">共 1 節，40 分鐘</span>
+        </div>
+        <p style="margin-bottom:1rem; color:var(--text-muted);">
+          學生領取材料包後先清點零件確認無缺漏，接著搭配教師自製的組裝說明影片與安全規範，分組完成電動脫水機組裝並進行通電運轉測試。
+        </p>
+        <div class="lesson-meta-grid">
+          <div>
+            <h5>學習表現</h5>
+            <ul>
+              <li><span class="code-tag">科議 c-Ⅲ-1</span>依據設計構想進行實作。</li>
+              <li><span class="code-tag">科議 s-Ⅲ-2</span>使用常見的手工具與材料。</li>
+              <li><span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習內容</h5>
+            <ul>
+              <li><span class="code-tag">科議 P-Ⅲ-2</span>工具與材料的使用方法。</li>
+              <li><span class="code-tag">科議 N-Ⅲ-1</span>科技的基本特性。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習目標</h5>
+            <ul>
+              <li>1. 能確實核對材料清單，確認零件無缺漏或損壞。</li>
+              <li>2. 能依組裝說明影片安全完成電動脫水機組裝並正常運轉。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:165px;">教學活動</th>
+                <th>活動內容（含時間分配）</th>
+                <th style="width:130px;">評量方式</th>
+                <th style="width:200px;">備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>發放材料與零件清點</strong><br /><span class="badge badge-blue" style="margin-top:0.35rem;">約 10 mins</span></td>
+                <td>
+                  1. 發放電動脫水機材料包後，先提醒學生暫不動手組裝。<br />
+                  2. 由各組「材料管理員」對照《材料清點表》逐一檢查零件數量與完整性，確認無缺漏後舉手回報教師（若有缺件立即補發）。
+                </td>
+                <td>零件清點表檢核</td>
+                <td>教學重點：先檢查材料是否有缺漏，避免組裝中途缺件；提醒小零件勿放入口中。</td>
+              </tr>
+              <tr>
+                <td><strong>觀看組裝影片與實作</strong><br /><span class="badge badge-blue" style="margin-top:0.35rem;">約 25 mins</span></td>
+                <td>
+                  1. 教師播放自製的《電動脫水機組裝說明影片》，分段提醒卡榫插接、軸心對位與端子連接等關鍵步驟（亦可讓小組依進度回看影片）。<br />
+                  2. 各組分工動手組裝，完成後進行通電測試，確認機體能順利旋轉。
+                </td>
+                <td>教師觀察、作品檢查</td>
+                <td>提醒手指勿伸入旋轉部位，注意組裝與用電安全。</td>
+              </tr>
+              <tr>
+                <td><strong>器材整理與預告</strong><br /><span class="badge badge-blue" style="margin-top:0.35rem;">約 5 mins</span></td>
+                <td>1. 提醒學生關閉電源或拔開端子，將未使用的零件與工具妥善收好，並預告下節課將進行觀察、填寫第一份學習單與發表。</td>
+                <td>教師觀察</td>
+                <td>確認桌面與材料包收納整齊。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Lesson 2 -->
+      <article class="lesson-card" data-lesson="l2">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.25rem; font-weight:900;">活動二／觀察現象、離心力原理與生活舉例</h2>
+          <span class="badge badge-amber">共 1 節，40 分鐘</span>
+        </div>
+        <p style="margin-bottom:1rem; color:var(--text-muted);">
+          學生觀察組裝完成的電動脫水機運作現象，填寫第一份學習單並進行小組發表，再由教師引導說明「離心力」原理與列舉生活中的應用實例。
+        </p>
+        <div class="lesson-meta-grid">
+          <div>
+            <h5>學習表現</h5>
+            <ul>
+              <li><span class="code-tag">科議 k-Ⅲ-1</span>說明常見科技產品的用途與運作方式。</li>
+              <li><span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習內容</h5>
+            <ul>
+              <li><span class="code-tag">自 INb-Ⅲ-4</span>力可藉由簡單機械傳遞／圓周運動與離心現象。</li>
+              <li><span class="code-tag">科議 N-Ⅲ-1</span>科技的基本特性。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習目標</h5>
+            <ul>
+              <li>1. 能觀察脫水機運作現象並完成第一份學習單。</li>
+              <li>2. 能說出離心力的基本概念，並舉出生活中的離心力應用例子。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:165px;">教學活動</th>
+                <th>活動內容（含時間分配）</th>
+                <th style="width:130px;">評量方式</th>
+                <th style="width:200px;">備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>觀察運作與填寫第一份學習單</strong><br /><span class="badge badge-amber" style="margin-top:0.35rem;">約 15 mins</span></td>
+                <td>
+                  1. 學生實際啟動電動脫水機觀察運作情形（如放入微濕紙巾或布塊觀察水滴甩出、內外桶作用等）。<br />
+                  2. 各組填寫《第一份學習單》，引導孩子寫出：「觀察到什麼現象？猜測是什麼原理？這個原理在生活中有什麼應用？」
+                </td>
+                <td>學習單、教師觀察</td>
+                <td>
+                  附《第一份學習單》（聚焦觀察、原理猜測與生活應用）。<br />
+                  <button class="btn btn-outline" style="margin-top:0.45rem; padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="openWorksheet(1)">開啟第一份學習單</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>小組發表與討論</strong><br /><span class="badge badge-amber" style="margin-top:0.35rem;">約 10 mins</span></td>
+                <td>1. 邀請各組上台或於座位分享學習單內容，說明自己觀察到的現象與想到的生活例子，其他組別可補充或提問。</td>
+                <td>口頭報告、同儕互動</td>
+                <td>鼓勵學生用自己的話表達，不拘泥專有名詞。</td>
+              </tr>
+              <tr>
+                <td><strong>講解離心力與生活實例</strong><br /><span class="badge badge-amber" style="margin-top:0.35rem;">約 15 mins</span></td>
+                <td>
+                  1. 教師統整學生觀察，正式介紹「離心力」概念：物體做圓周運動時，有向外甩離中心的趨勢，脫水機便是利用旋轉將水分從孔洞甩出。<br />
+                  2. 補充舉例生活中的離心力應用（如洗衣機脫水、雨傘甩水、遊樂設施旋轉盪鞦韆／離心機等），並對照修正學習單想法。
+                </td>
+                <td>引導式問答、學習單</td>
+                <td>連結自然科學離心現象與日常生活經驗。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Lesson 3 -->
+      <article class="lesson-card" data-lesson="l3">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.25rem; font-weight:900;">活動三／脫水機模擬器與變因控制探究</h2>
+          <span class="badge badge-teal">共 1 節，40 分鐘</span>
+        </div>
+        <p style="margin-bottom:1rem; color:var(--text-muted);">
+          教師帶領全班操作脫水機模擬器，示範並引導學生控制不同變因（如轉速／時間／負載等），觀察變因改變如何導致不同的脫水結果。
+        </p>
+        <div class="lesson-meta-grid">
+          <div>
+            <h5>學習表現</h5>
+            <ul>
+              <li><span class="code-tag">資議 t-Ⅲ-3</span>運用運算思維解決問題。</li>
+              <li><span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習內容</h5>
+            <ul>
+              <li><span class="code-tag">資議 D-Ⅲ-2</span>系統化資料管理方法。</li>
+              <li><span class="code-tag">自 INb-Ⅲ-4</span>力可藉由簡單機械傳遞／圓周運動與離心現象。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習目標</h5>
+            <ul>
+              <li>1. 能理解控制變因在實驗與模擬中的意義，並判讀模擬器自動產出的數據。</li>
+              <li>2. 能了解脫水率的計算方式與一般脫水機的脫水率概念。</li>
+              <li>3. 能思考並說出震動幅度過大時可能發生的狀況，並理解穩固與平衡的重要性。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:165px;">教學活動</th>
+                <th>活動內容（含時間分配）</th>
+                <th style="width:130px;">評量方式</th>
+                <th style="width:200px;">備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>模擬器導覽、脫水率教學與震動提問</strong><br /><span class="badge badge-teal" style="margin-top:0.35rem;">約 15 mins</span></td>
+                <td>
+                  1. 教師展示脫水機模擬器介面，說明模擬器會依據實驗結果自動產出數據，並提醒「操作變因只能有一個」，搭配兩組長條圖例子（變因好多個 vs. 只有一個操作變因）請學生判斷對錯與原因。<br />
+                  2. <strong>脫水率教學</strong>：說明脫水率的基本概念與計算方式，採「<strong>減少水量 ÷ 原本水量</strong>」，並介紹一般家用脫水機／洗衣機脫水率通常落在中高比例區間（衣物材質、轉速與時間不同會使脫水率有所差異，無法完全把水甩乾）。<br />
+                  3. <strong>先問再教——震動幅度過大</strong>：教師考考小朋友：「如果脫水機在轉動時，震動幅度過大，可能會發生什麼事情呢？」先請小朋友舉手回答與猜測，再由教師補充（機身移位或撞擊周圍物品、零件鬆脫或卡榫損壞、噪音變大，甚至影響馬達與結構安全）。
+                </td>
+                <td>引導式問答、口頭發表</td>
+                <td>附兩組長條圖對比與脫水率互動示例（見下方課堂互動板）；震動提問務必先聽學生想法再統整。</td>
+              </tr>
+              <tr>
+                <td><strong>控制變因模擬實測</strong><br /><span class="badge badge-teal" style="margin-top:0.35rem;">約 17 mins</span></td>
+                <td>
+                  1. 教師帶領全班（或分組輪流操作）設定不同變因組合進行模擬測試，記錄每次調整後得到的結果差異。<br />
+                  2. 引導學生比較數值或狀態變化，找出影響脫水效果的關鍵變因。
+                </td>
+                <td>實作觀察、紀錄表／口頭問答</td>
+                <td>
+                  持續提醒一次只改變一個變因，避免混淆結果。<br />
+                  <button class="btn btn-solid" style="margin-top:0.45rem; padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="switchTab('simulator')">前往互動模擬器</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>模擬結果歸納</strong><br /><span class="badge badge-teal" style="margin-top:0.35rem;">約 8 mins</span></td>
+                <td>1. 教師帶大家回顧模擬測試結果，整理「改變某個變因 → 結果如何改變」的規律，為下一節的創意設計暖身。</td>
+                <td>口頭發表、教師回饋</td>
+                <td>銜接活動四「創意離心力機器設計」。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Activity 3 Classroom Interactive Demo -->
+        <div class="demo-box">
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.35rem;">📊 活動三課堂互動板：長條圖單一變因判讀 ＆ 脫水率計算</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">
+            點擊下方其中一張長條圖，跟全班一起判斷：<strong>哪一組實驗才符合「操作變因一次只能一個」？</strong>
+          </p>
+          <div class="chart-compare">
+            <div class="chart-card" id="chartMulti" onclick="checkChartQuiz('multi')">
+              <div style="font-weight:800; font-size:0.94rem;">圖 A：三組脫水率比較</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">（每組同時改變了轉速、時間與材質）</div>
+              <div class="bars">
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:38%; background:#94a3b8;">34%</div>
+                  <div class="bar-label">600轉・10秒<br />厚毛巾</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:72%; background:#f59e0b;">64%</div>
+                  <div class="bar-label">1200轉・30秒<br />濕紙巾</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:56%; background:#ec4899;">50%</div>
+                  <div class="bar-label">1800轉・20秒<br />海綿</div>
+                </div>
+              </div>
+              <div id="chartMultiMsg" style="font-size:0.84rem; font-weight:700; min-height:1.4em;"></div>
+            </div>
+
+            <div class="chart-card" id="chartSingle" onclick="checkChartQuiz('single')">
+              <div style="font-weight:800; font-size:0.94rem;">圖 B：三組脫水率比較</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">（固定濕紙巾・均勻貼壁・20 秒，只改變轉速）</div>
+              <div class="bars">
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:44%; background:#38bdf8;">42%</div>
+                  <div class="bar-label">600轉<br />(低速)</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:74%; background:#0284c7;">71%</div>
+                  <div class="bar-label">1200轉<br />(中速)</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height:92%; background:#0d9488;">86%</div>
+                  <div class="bar-label">1800轉<br />(高速)</div>
+                </div>
+              </div>
+              <div id="chartSingleMsg" style="font-size:0.84rem; font-weight:700; min-height:1.4em;"></div>
+            </div>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:1.1rem 0;" />
+
+          <div style="font-weight:800; font-size:0.95rem;">💧 脫水率互動試算：脫水率 ＝ 減少水量 ÷ 原本水量 × 100%</div>
+          <div class="calc-grid">
+            <div class="calc-input">
+              <label for="origWater">原本含水量：<span id="origWaterVal">8.0</span> g</label>
+              <input type="range" id="origWater" min="4" max="30" step="0.5" value="8" oninput="updateDehydrationCalc()" />
+            </div>
+            <div class="calc-input">
+              <label for="removedWater">甩出（減少）水量：<span id="removedWaterVal">5.6</span> g</label>
+              <input type="range" id="removedWater" min="0" max="8" step="0.2" value="5.6" oninput="updateDehydrationCalc()" />
+            </div>
+            <div class="calc-result">
+              <div style="font-size:0.78rem; color:var(--text-muted);">計算結果（脫水率）</div>
+              <div id="rateDisplay" style="font-size:1.55rem; font-weight:900; color:var(--teal);">70.0%</div>
+              <div id="rateFormula" style="font-size:0.78rem; color:var(--text-muted);">5.6 ÷ 8.0 × 100%</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lesson 4 -->
+      <article class="lesson-card" data-lesson="l4">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.25rem; font-weight:900;">活動四／創意離心力機器設計與觀念總結</h2>
+          <span class="badge badge-purple">共 1 節，40 分鐘</span>
+        </div>
+        <p style="margin-bottom:1rem; color:var(--text-muted);">
+          學生分組發想並設計一台運用「離心力」的創新機器，上台分享設計構想與原理應用並進行學生互評，最後由教師進行全單元觀念總結。
+        </p>
+        <div class="lesson-meta-grid">
+          <div>
+            <h5>學習表現</h5>
+            <ul>
+              <li><span class="code-tag">科議 s-Ⅲ-1</span>製作圖稿以呈現設計構想。</li>
+              <li><span class="code-tag">科議 c-Ⅲ-3</span>展現合作問題解決的能力。</li>
+              <li><span class="code-tag">科議 a-Ⅲ-2</span>展現動手實作的興趣及正向的科技態度。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習內容</h5>
+            <ul>
+              <li><span class="code-tag">科議 P-Ⅲ-1</span>基本的造形與設計。</li>
+              <li><span class="code-tag">科議 N-Ⅲ-1</span>科技的基本特性。</li>
+              <li><span class="code-tag">自 INb-Ⅲ-4</span>力可藉由簡單機械傳遞／圓周運動與離心現象。</li>
+            </ul>
+          </div>
+          <div>
+            <h5>學習目標</h5>
+            <ul>
+              <li>1. 能與組員合作設計一款運用離心力的創新機器，並清楚說明其功能與原理。</li>
+              <li>2. 能聆聽他組分享並給予客觀互評，同時統整本單元所學的離心力與科技應用觀念。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:165px;">教學活動</th>
+                <th>活動內容（含時間分配）</th>
+                <th style="width:130px;">評量方式</th>
+                <th style="width:200px;">備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>分組設計創意離心力機器</strong><br /><span class="badge badge-purple" style="margin-top:0.35rem;">約 15 mins</span></td>
+                <td>
+                  1. 教師引導各組發揮創意：如果可以設計一台新的「離心力機器」，你想解決什麼生活問題或做出什麼有趣的功能？（例如：甩乾蔬菜／雨具的小幫手、離心甩畫機、分選／甩水裝置等）。<br />
+                  2. 組員分工畫出簡單設計草圖，標示「旋轉／動力來源」與「如何運用離心力」。
+                </td>
+                <td>設計草圖、小組討論、教師巡視</td>
+                <td>鼓勵創新發想，重點在說出離心力如何發揮作用。</td>
+              </tr>
+              <tr>
+                <td><strong>小組創意分享</strong><br /><span class="badge badge-purple" style="margin-top:0.35rem;">約 15 mins</span></td>
+                <td>
+                  1. 各組簡短報告自己的創意機器名稱、用途與離心力應用方式。<br />
+                  2. 其他組別進行學生互評（可從「創意巧思、離心力原理說明、表達清楚」等面向給分或寫出一句鼓勵／建議），並進行簡短提問與回饋。
+                </td>
+                <td>口頭報告、學生互評表、同儕回饋</td>
+                <td>
+                  附《第二份學習單／學生互評表》，引導給予正向且具體的回饋。<br />
+                  <button class="btn btn-outline" style="margin-top:0.45rem; padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="openWorksheet(2)">開啟第二份學習單</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>教師觀念總結</strong><br /><span class="badge badge-purple" style="margin-top:0.35rem;">約 10 mins</span></td>
+                <td>
+                  1. 教師統整四節課的核心脈絡：從動手組裝脫水機、觀察現象與認識生活離心力，到用模擬器控制變因看結果，最後發揮創意設計新機器。<br />
+                  2. 再次強調離心力原理與科學探究精神，完成課程總結與收尾。
+                </td>
+                <td>教師總結、引導式問答</td>
+                <td>呼應跨域教學與專題探究目標。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Feedback & Safety -->
+      <article class="lesson-card" data-lesson="feedback">
+        <h2 class="section-title"><span class="accent-bar"></span>6. 教學回饋、注意事項與參考資料</h2>
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.65rem; color:var(--primary-dark);">🔍 教學現場可能遇到的狀況與對策</h3>
+            <ol class="clean-list" style="font-size:0.9rem;">
+              <li><strong>材料缺漏與清點疏漏</strong>：發放材料後預留 10 分鐘進行「全班同步清點」，確認配件齊全再播放組裝說明影片並動手組裝，若有缺件立即補發。</li>
+              <li><strong>組裝與操作困難</strong>：搭配自製組裝說明影片分段暫停示範，檢查籃子底部是否確實卡緊電機鐵軸；若影片設有時間軸，可讓進度較慢小組隨時回放。</li>
+              <li><strong>機體震動過大</strong>：引導學生檢查底座 3M 膠是否黏妥，並將濕紙巾均勻鋪平於籃子內壁以平衡重心。</li>
+              <li><strong>數據紀錄與圖表繪製落差</strong>：巡視協助核對重量差，並提供方格紙或座標模板讓學生套用。</li>
+              <li><strong>小組分工與進度差異</strong>：事先分配組員角色（材料管理員、組裝員、電路員、記錄員），並適時給予個別指導。</li>
+            </ol>
+          </div>
+          <div>
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.65rem; color:var(--rose);">⚠️ 課堂安全注意事項</h3>
+            <ol class="clean-list" style="font-size:0.9rem; margin-bottom:1.15rem;">
+              <li><strong>教具與材料安全</strong>：本材料包含小零件，嚴禁放入口中；拼圖板塊插入孔位時需適度捏扁再放入，避免折斷或割傷手指。</li>
+              <li><strong>用電與防水安全</strong>：電池盒與電機接點切勿沾到水，避免短路；運轉時須蓋好透明蓋，手部勿伸入旋轉中的籃子或接觸運轉零件。</li>
+              <li><strong>實驗環境與器材歸位</strong>：每次測試後擦乾透明殼內積水與桌面保持乾燥防滑；課程結束後拔開端子並妥善整理收納零件。</li>
+            </ol>
+            <h3 style="font-size:1rem; font-weight:800; margin-bottom:0.5rem;">📚 參考資料</h3>
+            <ol class="clean-list" style="font-size:0.9rem;">
+              <li>十二年國民基本教育課程綱要－自然科學領域、科技領域</li>
+              <li>科學實驗教材《電動脫水機》組裝說明書與自製組裝說明影片</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR ==================== -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.85rem; margin-bottom:1rem;">
+          <div>
+            <h2 class="section-title" style="border-bottom:none; padding-bottom:0; margin-bottom:0.3rem;">
+              <span class="accent-bar"></span>附錄 2：電動脫水機線上互動模擬器
+            </h2>
+            <p style="font-size:0.92rem; color:var(--text-muted);">
+              對應活動三（40 分鐘）探究實驗：支援四大變因控制（材質、擺放方式、轉速、時間）、單一變因原則自動偵測、即時甩水曲線與 A4 實驗學習單產出。
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a class="btn btn-solid" href="https://ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator/" target="_blank" rel="noopener">
+              ↗ 新分頁全螢幕開啟
+            </a>
+            <a class="btn btn-outline" href="https://github.com/Ho-yu-chiao/Electric-Dehydrator-Instructional-Simulator" target="_blank" rel="noopener">
+              模擬器原始碼
+            </a>
+          </div>
+        </div>
+
+        <div class="sim-frame-wrap">
+          <div class="sim-toolbar">
+            <span>🧪 <strong>電動脫水機模擬器</strong>（<code>ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator</code>）</span>
+            <span>建議使用全螢幕開啟以獲得最佳投影與 A4 學習單列印體驗</span>
+          </div>
+          <iframe
+            class="sim-iframe"
+            src="https://ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator/"
+            title="電動脫水機互動模擬器"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WORKSHEETS (PRINTABLE A4) ==================== -->
+    <section id="tab-worksheets" class="tab-panel">
+      <div class="ws-controls no-print">
+        <div class="pill-bar" style="margin-bottom:0;">
+          <button class="pill-btn active" id="wsBtn1" onclick="showWorksheet(1)">第一份學習單（活動二）</button>
+          <button class="pill-btn" id="wsBtn2" onclick="showWorksheet(2)">第二份學習單（活動四）</button>
+          <button class="pill-btn" id="wsBtnAll" onclick="showWorksheet('all')">同時顯示兩份</button>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-solid" onclick="printWorksheets()">🖨️ 列印目前學習單 (A4)</button>
+          <a class="btn btn-outline" href="./assets/國小科技資訊教育教案-電動脫水機.pdf" target="_blank" rel="noopener">📥 下載原始教案 PDF</a>
+        </div>
+      </div>
+
+      <!-- Worksheet 1 (Matches Page 14) -->
+      <div class="a4-sheet" id="ws1">
+        <div class="a4-top-row">
+          <span class="a4-tag-blue">自然與科技跨領域課程・活動二學習單</span>
+          <span style="color:#64748b; font-weight:600;">國小高年級適用</span>
+        </div>
+        <h2 class="a4-title">電動脫水機大揭秘：現象觀察與離心力</h2>
+        <div class="a4-student-bar">
+          <span>班級：<input class="a4-input-inline" style="width:42px;" /> 年 <input class="a4-input-inline" style="width:42px;" /> 班</span>
+          <span>第 <input class="a4-input-inline" style="width:42px;" /> 組</span>
+          <span>姓名：<input class="a4-input-inline" style="width:140px;" /></span>
+        </div>
+        <hr class="a4-divider-blue" />
+
+        <div class="a4-sec-title a4-sec-blue">一、啟動脫水機！我看到了什麼？</div>
+        <div class="a4-box">
+          <p style="font-weight:700;">1. 啟動電動脫水機（放入微濕紙巾或布塊），仔細觀察並勾選你看到的現象（可複選）：</p>
+          <ul class="a4-check-list">
+            <li><label><input type="checkbox" /> 藍色籃子（內桶）快速旋轉，水滴往四周外圍飛出去</label></li>
+            <li><label><input type="checkbox" /> 水滴穿過籃子的孔洞，被外面的透明殼擋住</label></li>
+            <li><label><input type="checkbox" /> 如果濕紙巾放偏在籃子同一邊，機身會劇烈震動或搖晃</label></li>
+            <li><label><input type="checkbox" /> 其他發現：<input class="a4-input-inline" style="width:260px;" /></label></li>
+          </ul>
+          <p style="font-weight:700; margin-top:0.5rem;">2. 構造小偵探：想一想，為什麼脫水機需要設計成「裡面有孔洞的籃子＋外面不透水的透明殼」？</p>
+          <textarea class="a4-textarea" placeholder="（可直接在網頁輸入，或留白列印供學生手寫）"></textarea>
+        </div>
+
+        <div class="a4-sec-title a4-sec-blue">二、科學原理猜猜看與教師解密</div>
+        <div class="a4-box">
+          <p style="font-weight:700;">1. 【小組討論】水滴為什麼會往外飛出去，而不是留在籃子中間？你覺得這是什麼原理？</p>
+          <textarea class="a4-textarea" style="min-height:46px;"></textarea>
+          <p style="font-weight:700; margin-top:0.75rem;">
+            2. 【聽完老師講解後】我學到的科學原理名稱是「<input class="a4-input-inline" style="width:150px;" />」，它的運作方式是：
+          </p>
+          <textarea class="a4-textarea" style="min-height:46px;"></textarea>
+        </div>
+
+        <div class="a4-sec-title a4-sec-blue">三、生活中的「離心力」應用大搜尋</div>
+        <table class="a4-table">
+          <thead>
+            <tr>
+              <th style="width:28%;">生活中的物品或活動</th>
+              <th style="width:46%;">它是如何運用「旋轉／離心力」的？</th>
+              <th style="width:26%;">來源（自己想到／同學分享）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>範例：雨傘轉一轉</strong></td>
+              <td>快速旋轉雨傘時，傘面上的水滴會往四周甩出去。</td>
+              <td>老師舉例</td>
+            </tr>
+            <tr>
+              <td>1. <input class="a4-input-inline" style="width:82%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+            <tr>
+              <td>2. <input class="a4-input-inline" style="width:82%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+            <tr>
+              <td>3. <input class="a4-input-inline" style="width:82%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="a4-footer">
+          <span>電動脫水機跨領域教案・第一份學習單</span>
+          <span>Page 1 of 1</span>
+        </div>
+      </div>
+
+      <!-- Worksheet 2 (Matches Page 15) -->
+      <div class="a4-sheet print-hide" id="ws2" style="display:none;">
+        <div class="a4-top-row">
+          <span class="a4-tag-teal">自然與科技跨領域課程・活動四設計單</span>
+          <span style="color:#64748b; font-weight:600;">小小發明家專題</span>
+        </div>
+        <h2 class="a4-title">小小發明家：創意離心力機器設計單</h2>
+        <div class="a4-student-bar">
+          <span>班級：<input class="a4-input-inline" style="width:42px;" /> 年 <input class="a4-input-inline" style="width:42px;" /> 班</span>
+          <span>第 <input class="a4-input-inline" style="width:42px;" /> 組</span>
+          <span>組員姓名：<input class="a4-input-inline" style="width:190px;" /></span>
+        </div>
+        <hr class="a4-divider-teal" />
+
+        <div class="a4-sec-title a4-sec-teal">一、我們的創意離心力機器構想</div>
+        <div class="a4-box">
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; margin-bottom:0.65rem;">
+            <span><strong>1. 機器名稱：</strong><input class="a4-input-inline" style="width:200px;" /></span>
+            <span>
+              <strong>2. 動力來源：</strong>
+              <label style="margin-right:0.5rem;"><input type="checkbox" /> 馬達＋電池</label>
+              <label style="margin-right:0.5rem;"><input type="checkbox" /> 手搖旋轉</label>
+              <label><input type="checkbox" /> 其他：<input class="a4-input-inline" style="width:75px;" /></label>
+            </span>
+          </div>
+          <p style="font-weight:700;">3. 它能解決什麼生活問題或帶來什麼有趣功能？（例如：雨傘快速甩乾機、蔬菜脫水籃、離心旋轉畫畫機等）</p>
+          <textarea class="a4-textarea" style="min-height:44px; margin-bottom:0.75rem;"></textarea>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+            <p style="font-weight:700;">4. 機器設計草圖（請畫出機器的外觀，並用箭頭標示「旋轉方向」與「離心力甩出的方向」）：</p>
+            <div class="sketch-tools no-print" style="display:flex; gap:0.4rem;">
+              <button type="button" class="btn btn-outline" style="padding:0.2rem 0.55rem; font-size:0.76rem;" onclick="clearSketch()">清除畫布</button>
+            </div>
+          </div>
+          <div class="sketch-wrap">
+            <div class="sketch-hint">請在此框內繪製設計草圖並標示主要構造功能（如：旋轉中心、外殼防護、動力開關）</div>
+            <canvas id="sketchCanvas" class="sketch-canvas" width="740" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="a4-sec-title a4-sec-teal">二、發表聆聽與小組創意互評表</div>
+        <table class="a4-table a4-table-teal">
+          <thead>
+            <tr>
+              <th style="width:16%; text-align:center;">組別</th>
+              <th style="width:28%;">他們設計的機器名稱</th>
+              <th style="width:22%; text-align:center;">離心力應用說明清楚度</th>
+              <th style="width:34%;">最值得我們學習的優點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">第 <input class="a4-input-inline" style="width:28px; text-align:center;" /> 組</td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td style="text-align:center;"><div class="star-rating" data-stars="0"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">第 <input class="a4-input-inline" style="width:28px; text-align:center;" /> 組</td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td style="text-align:center;"><div class="star-rating" data-stars="0"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">第 <input class="a4-input-inline" style="width:28px; text-align:center;" /> 組</td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td style="text-align:center;"><div class="star-rating" data-stars="0"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">第 <input class="a4-input-inline" style="width:28px; text-align:center;" /> 組</td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+              <td style="text-align:center;"><div class="star-rating" data-stars="0"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></td>
+              <td><input class="a4-input-inline" style="width:100%; border-bottom:none;" /></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="a4-summary-note">
+          <strong>單元總結小筆記</strong>：從組裝電動脫水機、觀察離心力現象、使用模擬器控制變因，到設計創意機器，這四節課我最大的收穫是：
+          <input class="a4-input-inline" style="width:100%; margin-top:0.3rem;" />
+        </div>
+
+        <div class="a4-footer">
+          <span>電動脫水機跨領域教案・第二份學習單</span>
+          <span>Page 1 of 1</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>國小科技資訊教育教案：電動脫水機</strong>｜教學設計：周昱芊、陳新宜、何羽喬、許睿芯
+    </p>
+    <p style="margin-top:0.35rem;">
+      採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-tw" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 公開授權｜
+      <a href="https://github.com/Ho-yu-chiao/final-lesson-plan" target="_blank" rel="noopener">GitHub 教案儲存庫</a>・
+      <a href="https://ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator/" target="_blank" rel="noopener">電動脫水機互動模擬器</a>・
+      <a href="./assets/國小科技資訊教育教案-電動脫水機.pdf" target="_blank" rel="noopener">原始 PDF 下載</a>
+    </p>
+  </footer>
+
+  <script>
+    // Navigation tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + tabId);
+      const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (window.location.hash !== '#' + tabId) {
+        history.replaceState(null, '', '#' + tabId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Load tab from hash
+    (function initHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (['overview', 'curriculum', 'lessons', 'simulator', 'worksheets'].includes(hash)) {
+        switchTab(hash);
+      }
+    })();
+
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
+      localStorage.setItem('final-lp-theme', isDark ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      if (localStorage.getItem('final-lp-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggle').textContent = '☀️';
+      }
+    })();
+
+    // Lesson filter
+    function filterLessons(key, btnEl) {
+      document.querySelectorAll('#tab-lessons .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll('#tab-lessons .lesson-card').forEach(card => {
+        card.style.display = (key === 'all' || card.dataset.lesson === key) ? 'block' : 'none';
+      });
+    }
+
+    // Activity 3 Interactive Chart Quiz
+    function checkChartQuiz(choice) {
+      const multi = document.getElementById('chartMulti');
+      const single = document.getElementById('chartSingle');
+      const multiMsg = document.getElementById('chartMultiMsg');
+      const singleMsg = document.getElementById('chartSingleMsg');
+      multi.classList.remove('wrong', 'correct');
+      single.classList.remove('wrong', 'correct');
+
+      if (choice === 'multi') {
+        multi.classList.add('wrong');
+        multiMsg.style.color = 'var(--rose)';
+        multiMsg.textContent = '❌ 一次同時改了「轉速、時間、材質」三個變因，無法判斷到底是哪個變因影響脫水率！';
+        singleMsg.textContent = '';
+      } else {
+        single.classList.add('correct');
+        singleMsg.style.color = 'var(--green)';
+        singleMsg.textContent = '✅ 答對了！固定材質、擺放方式與時間，只改變「轉速」這一個操作變因，才能客觀比較結果！';
+        multiMsg.textContent = '';
+      }
+    }
+
+    // Activity 3 Dehydration Rate Calculator
+    function updateDehydrationCalc() {
+      const origEl = document.getElementById('origWater');
+      const remEl = document.getElementById('removedWater');
+      const orig = parseFloat(origEl.value);
+      remEl.max = orig;
+      if (parseFloat(remEl.value) > orig) remEl.value = orig;
+      const rem = parseFloat(remEl.value);
+      const rate = orig > 0 ? (rem / orig) * 100 : 0;
+      document.getElementById('origWaterVal').textContent = orig.toFixed(1);
+      document.getElementById('removedWaterVal').textContent = rem.toFixed(1);
+      document.getElementById('rateDisplay').textContent = rate.toFixed(1) + '%';
+      document.getElementById('rateFormula').textContent = rem.toFixed(1) + ' ÷ ' + orig.toFixed(1) + ' × 100%';
+    }
+
+    // Worksheets toggle & print
+    let currentWsMode = 1;
+    function showWorksheet(mode) {
+      currentWsMode = mode;
+      const ws1 = document.getElementById('ws1');
+      const ws2 = document.getElementById('ws2');
+      ['wsBtn1', 'wsBtn2', 'wsBtnAll'].forEach(id => document.getElementById(id).classList.remove('active'));
+
+      ws1.classList.remove('print-hide', 'print-break');
+      ws2.classList.remove('print-hide', 'print-break');
+
+      if (mode === 1) {
+        ws1.style.display = 'block';
+        ws2.style.display = 'none';
+        ws2.classList.add('print-hide');
+        document.getElementById('wsBtn1').classList.add('active');
+      } else if (mode === 2) {
+        ws1.style.display = 'none';
+        ws1.classList.add('print-hide');
+        ws2.style.display = 'block';
+        document.getElementById('wsBtn2').classList.add('active');
+      } else {
+        ws1.style.display = 'block';
+        ws2.style.display = 'block';
+        ws1.classList.add('print-break');
+        document.getElementById('wsBtnAll').classList.add('active');
+      }
+    }
+
+    function openWorksheet(num) {
+      switchTab('worksheets');
+      showWorksheet(num);
+    }
+
+    function printWorksheets() {
+      window.print();
+    }
+
+    // Star ratings in Worksheet 2
+    document.querySelectorAll('.star-rating').forEach(group => {
+      const stars = group.querySelectorAll('span');
+      stars.forEach((star, idx) => {
+        star.addEventListener('click', () => {
+          stars.forEach((s, i) => s.classList.toggle('lit', i <= idx));
+        });
+      });
+    });
+
+    // Simple Drawing Canvas for Worksheet 2 Sketch Box
+    (function initCanvas() {
+      const canvas = document.getElementById('sketchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function start(e) {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function end() { drawing = false; }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+
+      window.clearSketch = function() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+    })();
+  </script>
+</body>
+</html>

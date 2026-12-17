@@ -1,0 +1,25 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & Build
+node_modules/
+dist/
+.cache/
+
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+serviceAccountKey*.json
+
+# Temporary files
+*.tmp
+*.bak
+~$*
